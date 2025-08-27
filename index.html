@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>阿肥日常相簿</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f5f5f5; padding:20px; }
+h1 { text-align:center; margin-bottom:20px; }
+select { display:block; margin:0 auto 30px auto; font-size:16px; padding:5px; }
+.gallery { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; }
+.gallery-item { background:white; padding:5px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); max-width:300px; flex:1 1 300px; }
+.gallery-item img, .gallery-item video { width:100%; height:auto; border-radius:5px; }
+</style>
+</head>
+<body>
+
+<h1>阿肥日常相簿</h1>
+<select id="albumSelect"></select>
+<div id="gallery" class="gallery"></div>
+
+<script>
+// 真實 albums 物件範例，已將 Google Drive ID 改為可嵌入 URL
+const albums = {
+  "佳節篇":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1dY3DdBrlcWtX51l3hIJKhAj36V1cS_vC"},
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1qjaFcSiTezU9rK03bNJXSx51oAAmzLOt"},
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1jjeQvHPQvhvOC9HVxvNWe5pDYJ8OAVZW"}
+    // 可將剩餘佳節篇檔案依此填入
+  ],
+  "吹呀吹":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1a4gQC6cQrAqYnj2vzCxXeuzeWaehYd1E"}
+  ],
+  "生日全集":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1UVWmTid7qB3BW-ojXAidHsaphsd80Tip"},
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1KwlguzITKqi2j3IthbgJtw4F9HBKfGuD"},
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1XsQv0xYKDApKKsIsfzD2GWCFugyZ2-LV"}
+  ],
+  "天氣報導篇":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1YxsnN8wqh3PamcIj5tB9SdAMLZAtiPe0"},
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1D64OP6BWhPVZbpwSc7MEbXQYOJs-m4DY"}
+  ],
+  "飲酒與分銀":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=13CcctekePErkc22Bu6z7fOO48m_KzqNC"}
+  ],
+  "黑歷史":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1MlaKiUxcyMkcebFy_q_CvayCMwTXjDUF"}
+  ],
+  "飲茶篇":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1qOaR-9UsmsN-x_eZzEloghA9ayZWj_KQ"}
+    // 其他飲茶篇檔案依此填入
+  ],
+  "無題":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1kShf1VyyEU_98FdBhMUT2cxAsI5vkBou"}
+    // 其他無題檔案
+  ],
+  "唱歌仔":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1L6toqYa-xE_Lq3STY_xPZeenCCM52-PW"}
+    // 其他唱歌仔檔案
+  ],
+  "馬仔篇":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1EGWMuQRWdimHRVCgiE0IZWJxhX_8m7lh"}
+    // 其他馬仔篇檔案
+  ],
+  "花王篇":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1aHbVTP2_LAVZ1exHtJ2UGVvwf3CGbEHe"}
+    // 其他花王篇檔案
+  ],
+  "肥豬屙尿":[
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1qIPA26YQSjFJ4pF8G4DzqyEPLBQc17zF"},
+    {type:"img", src:"https://drive.google.com/uc?export=view&id=1FiCugOHXoO1XDuHKj96bCdicN0JvHUVv"}
+  ]
+};
+
+// 初始化下拉選單
+const select = document.getElementById("albumSelect");
+Object.keys(albums).forEach(name=>{
+  const option = document.createElement("option");
+  option.value = name;
+  option.text = name;
+  select.appendChild(option);
+});
+
+// 顯示主題內容
+function showAlbum(name){
+  const gallery = document.getElementById("gallery");
+  gallery.innerHTML = "";
+  albums[name].forEach(item=>{
+    const el = document.createElement(item.type==="img"?"img":"video");
+    el.src = item.src;
+    if(item.type==="video") el.controls = true;
+    gallery.appendChild(el);
+  });
+}
+
+// 下拉選單事件
+select.addEventListener("change", e=>{
+  showAlbum(e.target.value);
+});
+
+// 預設顯示第一個主題
+showAlbum(Object.keys(albums)[0]);
+</script>
+
+</body>
+</html>
